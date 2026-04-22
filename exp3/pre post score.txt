@@ -1,0 +1,51 @@
+# ----------------------------------
+# LIBRARY INSTALL COMMAND
+# ----------------------------------
+# pip install pandas numpy scipy
+
+# ----------------------------------
+# IMPORT LIBRARIES
+# ----------------------------------
+import pandas as pd
+from scipy import stats
+
+# ----------------------------------
+# LOAD DATASET (CSV FILE)
+# ----------------------------------
+df = pd.read_csv("scores.csv")
+
+print("Dataset Preview:\n")
+print(df.head())
+
+# ----------------------------------
+# CLEAN DATA
+# ----------------------------------
+df["Pre_Score"] = pd.to_numeric(df["Pre_Score"], errors="coerce")
+df["Post_Score"] = pd.to_numeric(df["Post_Score"], errors="coerce")
+
+df = df.dropna()
+
+# ----------------------------------
+# DESCRIPTIVE STATISTICS
+# ----------------------------------
+print("\nPre Mean:", df["Pre_Score"].mean())
+print("Post Mean:", df["Post_Score"].mean())
+
+# ----------------------------------
+# PAIRED T-TEST
+# ----------------------------------
+t_stat, p_value = stats.ttest_rel(df["Pre_Score"], df["Post_Score"])
+
+print("\n--- Paired T-Test Result ---")
+print("T-Statistic:", t_stat)
+print("P-Value:", p_value)
+
+# ----------------------------------
+# DECISION
+# ----------------------------------
+alpha = 0.05
+
+if p_value < alpha:
+    print("Decision: Reject Null Hypothesis (Significant difference)")
+else:
+    print("Decision: Fail to Reject Null Hypothesis")

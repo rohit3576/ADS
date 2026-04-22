@@ -1,0 +1,101 @@
+# Time Series Forecasting using ARIMA (AirPassengers dataset style)
+#AirPassengers-type
+#pip install pandas numpy matplotlib scikit-learn statsmodels
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from statsmodels.tsa.arima.model import ARIMA
+from sklearn.metrics import mean_squared_error
+
+# -------------------------------
+# STEP 1: LOAD DATA
+# -------------------------------
+
+# If reading from CSV:
+# df = pd.read_csv("dataset.csv")
+
+# If manually creating (based on your data):
+data = {
+    "Month": [
+        "1949-01","1949-02","1949-03","1949-04","1949-05","1949-06",
+        "1949-07","1949-08","1949-09","1949-10","1949-11","1949-12",
+        "1950-01","1950-02","1950-03","1950-04","1950-05"
+    ],
+    "Passengers": [
+        112,118,132,129,121,135,
+        148,148,136,119,104,118,
+        115,126,141,135,125
+    ]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df.head())
+
+# -------------------------------
+# STEP 2: PREPROCESSING
+# -------------------------------
+
+df["Month"] = pd.to_datetime(df["Month"])
+df.set_index("Month", inplace=True)
+
+# Ensure monthly frequency
+df = df.asfreq("MS")
+
+# Fill missing values if any
+df["Passengers"] = df["Passengers"].ffill()
+
+print("\nTime Series Data:")
+print(df.head())
+
+# -------------------------------
+# STEP 3: VISUALIZATION
+# -------------------------------
+
+plt.figure()
+plt.plot(df.index, df["Passengers"])
+plt.title("Monthly Passenger Trend")
+plt.xlabel("Month")
+plt.ylabel("Passengers")
+plt.show()
+
+# -------------------------------
+# STEP 4: TRAIN-TEST SPLIT
+# -------------------------------
+
+data_series = df["Passengers"]
+
+train_size = int(len(data_series) * 0.8)
+train, test = data_series[:train_size], data_series[train_size:]
+
+# -------------------------------
+# STEP 5: ARIMA MODEL
+# -------------------------------
+
+model = ARIMA(train, order=(2,1,2))
+model_fit = model.fit()
+
+# Forecast
+forecast = model_fit.forecast(steps=len(test))
+
+# -------------------------------
+# STEP 6: EVALUATION
+# -------------------------------
+
+mse = mean_squared_error(test, forecast)
+print("\nMean Squared Error:", mse)
+
+# -------------------------------
+# STEP 7: PLOT RESULTS
+# -------------------------------
+
+plt.figure()
+plt.plot(test.index, test.values, label="Actual")
+plt.plot(test.index, forecast.values, label="Predicted")
+plt.legend()
+plt.title("ARIMA Forecast vs Actual")
+plt.xlabel("Month")
+plt.ylabel("Passengers")
+plt.show()

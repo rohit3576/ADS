@@ -1,0 +1,54 @@
+
+# ----------------------------------
+# LIBRARY INSTALL COMMAND
+# ----------------------------------
+# pip install pandas numpy scipy
+
+# ----------------------------------
+# IMPORT LIBRARIES
+# ----------------------------------
+import pandas as pd
+from scipy import stats
+
+# ----------------------------------
+# LOAD CSV DATASET
+# ----------------------------------
+df = pd.read_csv("rice.csv")
+
+print("Dataset Preview:")
+print(df.head())
+
+# ----------------------------------
+# CLEAN DATA
+# ----------------------------------
+
+df["Rice_Bag_Weight"] = pd.to_numeric(df["Rice_Bag_Weight"], errors="coerce")
+df = df.dropna()
+
+# ----------------------------------
+# DESCRIPTIVE STATISTICS
+# ----------------------------------
+print("\nMean:", df["Rice_Bag_Weight"].mean())
+print("Std Dev:", df["Rice_Bag_Weight"].std())
+print("Count:", len(df))
+
+# ----------------------------------
+# ONE SAMPLE T-TEST
+# ----------------------------------
+# Hypothesized mean = 25 kg
+
+t_stat, p_value = stats.ttest_1samp(df["Rice_Bag_Weight"], 25)
+
+print("\n--- One Sample T-Test ---")
+print("T-Statistic:", t_stat)
+print("P-Value:", p_value)
+
+# ----------------------------------
+# RESULT INTERPRETATION
+# ----------------------------------
+alpha = 0.05
+
+if p_value < alpha:
+    print("Decision: Reject Null Hypothesis")
+else:
+    print("Decision: Fail to Reject Null Hypothesis")

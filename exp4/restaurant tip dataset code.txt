@@ -1,0 +1,76 @@
+# ----------------------------------
+# LIBRARY INSTALL COMMAND (RUN ONCE)
+# ----------------------------------
+# pip install seaborn matplotlib pandas
+
+# ----------------------------------
+# IMPORT LIBRARIES
+# ----------------------------------
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# ----------------------------------
+# LOAD DATASET
+# ----------------------------------
+df = pd.read_csv("tips.csv")
+
+print("Dataset:\n")
+print(df.head())
+
+# ----------------------------------
+# 1. HISTOGRAM (TOTAL BILL DISTRIBUTION)
+# ----------------------------------
+plt.figure()
+sns.histplot(df["total_bill"], kde=True)
+plt.title("Total Bill Distribution")
+plt.show()
+
+# ----------------------------------
+# 2. COUNT PLOT (SEX DISTRIBUTION)
+# ----------------------------------
+plt.figure()
+sns.countplot(x="sex", data=df)
+plt.title("Gender Count")
+plt.show()
+
+# ----------------------------------
+# 3. BOX PLOT (TIP VS DAY)
+# ----------------------------------
+plt.figure()
+sns.boxplot(x="day", y="tip", data=df)
+plt.title("Tip Distribution by Day")
+plt.show()
+
+# ----------------------------------
+# 4. BAR PLOT (DAY VS AVERAGE TIP)
+# ----------------------------------
+plt.figure()
+sns.barplot(x="day", y="tip", data=df)
+plt.title("Average Tip per Day")
+plt.show()
+
+# ----------------------------------
+# 5. HEATMAP (CORRELATION MATRIX)
+# ----------------------------------
+plt.figure()
+corr = df.corr(numeric_only=True)
+sns.heatmap(corr, annot=True)
+plt.title("Correlation Heatmap")
+plt.show()
+
+# ----------------------------------
+# 6. SCATTER PLOT (TOTAL BILL VS TIP)
+# ----------------------------------
+plt.figure()
+sns.scatterplot(x="total_bill", y="tip", hue="sex", data=df)
+plt.title("Total Bill vs Tip (Gender-wise)")
+plt.show()
+
+# ----------------------------------
+# 7. VIOLIN PLOT (TIP VS SMOKER)
+# ----------------------------------
+plt.figure()
+sns.violinplot(x="smoker", y="tip", data=df)
+plt.title("Tip Distribution by Smoking Status")
+plt.show()
